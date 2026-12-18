@@ -1,3 +1,4 @@
 [submodule "vendored/qubit"]
 	path = vendored/qubit
 	url = https://github.com/dax-dot-gay/qubit.git
+	branch = markers-feature
