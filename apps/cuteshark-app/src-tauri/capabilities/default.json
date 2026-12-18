@@ -1,0 +1,21 @@
+{
+    "$schema": "../gen/schemas/desktop-schema.json",
+    "identifier": "default",
+    "description": "Capability for the main window",
+    "windows": ["main"],
+    "permissions": [
+        "core:default",
+        "opener:default",
+        "dialog:default",
+        "clipboard-manager:default",
+        "clipboard-manager:allow-write-text",
+        "fs:default",
+        "notification:default",
+        "os:default",
+        "fs:allow-app-meta-recursive",
+        "fs:allow-app-write-recursive",
+        "fs:allow-app-read-recursive",
+        "fs:allow-watch",
+        "fs:allow-unwatch"
+    ]
+}

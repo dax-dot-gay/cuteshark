@@ -1,0 +1,54 @@
+[package]
+name = "cuteshark-app"
+version = "0.1.0"
+edition = "2024"
+description = "A Tauri App"
+
+# See more keys and their definitions at https://doc.rust-lang.org/cargo/reference/manifest.html
+
+[lib]
+crate-type = ["cdylib", "rlib", "staticlib"]
+# The `_lib` suffix may seem redundant but it is necessary
+# to make the lib name unique and wouldn't conflict with the bin name.
+# This seems to be only an issue on Windows, see https://github.com/rust-lang/cargo/issues/8519
+name = "cuteshark_app_lib"
+
+[dependencies]
+anyhow.workspace = true
+chrono = { workspace = true, features = ["serde"] }
+iroh = { workspace = true }
+iroh-blobs = { workspace = true }
+iroh-docs = { workspace = true }
+iroh-gossip = { workspace = true }
+parking_lot = { workspace = true, features = ["arc_lock", "send_guard", "serde"] }
+serde = { workspace = true, features = ["derive"] }
+serde_json = { workspace = true }
+tauri = { workspace = true, features = [] }
+tauri-plugin-clipboard-manager = { workspace = true }
+tauri-plugin-dialog = { workspace = true }
+tauri-plugin-fs = { workspace = true, features = ["watch"] }
+tauri-plugin-notification = { workspace = true }
+tauri-plugin-opener = { workspace = true }
+tauri-plugin-os = { workspace = true }
+tauri-plugin-persisted-scope = { workspace = true }
+thiserror.workspace = true
+thiserror-ext.workspace = true
+tokio = { workspace = true, features = ["full"] }
+uuid = { workspace = true, features = ["fast-rng", "serde", "v4"] }
+
+[build-dependencies]
+tauri-build = { workspace = true, features = [] }
+
+[target.'cfg(any(target_os = "android", target_os = "ios"))'.dependencies]
+tauri-plugin-android-fs = { version = "31.0.1", features = ["file_provider", "legacy_storage_permission", "media_store_image_read_permission", "notification_permission"] }
+
+[target.'cfg(not(any(target_os = "android", target_os = "ios")))'.dependencies]
+tauri-plugin-single-instance = { version = "2.5.5" }
+
+# Read the optimization guideline for more details: https://tauri.app/concept/size/#cargo-configuration
+[profile.release]
+opt-level = 3
+strip = true
+lto = true
+panic = "abort"
+codegen-units = 1

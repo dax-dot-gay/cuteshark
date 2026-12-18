@@ -1,0 +1,18 @@
+[package]
+name = "cuteshark-rpc"
+version = "0.1.0"
+edition = "2024"
+
+[dependencies]
+anyhow.workspace = true
+bon = { workspace = true }
+futures = { workspace = true, features = ["alloc", "compat", "io-compat", "thread-pool"] }
+getset = { workspace = true }
+jsonrpsee = "0.26.2"
+parking_lot = { workspace = true, features = ["arc_lock", "send_guard", "serde"] }
+qubit = { workspace = true, features = ["ts-chrono", "ts-serde-json", "ts-tokio", "ts-uuid"] }
+serde = { workspace = true, features = ["derive"] }
+serde_json.workspace = true
+thiserror.workspace = true
+thiserror-ext.workspace = true
+tokio = { workspace = true, features = ["full"] }
